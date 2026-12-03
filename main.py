@@ -73,3 +73,24 @@ class RoomReservation(Service):
 
     def describe(self):
         return "Meeting room reservation service."
+
+class EquipmentRental(Service):
+
+    def __init__(self, days):
+
+        super().__init__("Equipment Rental")
+
+        self.days = days
+
+    def calculate_cost(
+        self,
+        tax=0,
+        discount=0
+    ):
+
+        base = self.days * 30
+
+        return base + (base * tax) - discount
+
+    def describe(self):
+        return "Equipment rental service."
