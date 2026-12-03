@@ -117,3 +117,55 @@ class SpecializedConsulting(Service):
         return "Professional consulting service."
 
 from exceptions import ReservationException
+
+class Reservation:
+
+    def __init__(
+        self,
+        client,
+        service,
+        duration
+    ):
+
+        self.client = client
+        self.service = service
+        self.duration = duration
+        self.status = "Pending"
+
+    def confirm(self):
+
+        if self.duration <= 0:
+
+            raise ReservationException(
+                "Invalid duration."
+            )
+
+        self.status = "Confirmed"
+
+    def cancel(self):
+        self.status = "Cancelled"
+
+    def process(self):
+
+        try:
+
+            self.confirm()
+
+        except ReservationException:
+            raise ReservationException(
+                "Processing failed."
+            ) from None
+
+    def __str__(self):
+
+        return (
+            f"{self.client} - "
+            f"{self.service.name} - "
+            f"{self.status}"
+        )
+
+from entities import Client
+from services import *
+from reservations import Reservation
+from exceptions import *
+from logger_manager import logger
