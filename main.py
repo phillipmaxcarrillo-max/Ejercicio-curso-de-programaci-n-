@@ -50,3 +50,13 @@ class Client(Entity):
         
 from abc import ABC, abstractmethod
 from exceptions import CostCalculationException
+
+class Service(ABC):
+    def __init__(self, name):
+        self.name = name
+    @abstractmethod
+    def calculate_cost(self):
+        pass
+    @abstractmethod
+    def describe(self):
+        pass
