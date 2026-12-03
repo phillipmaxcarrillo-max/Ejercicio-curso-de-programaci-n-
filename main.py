@@ -47,3 +47,6 @@ class Client(Entity):
 
     def __str__(self):
         return f"{self.name} ({self.email})"
+        
+from abc import ABC, abstractmethod
+from exceptions import CostCalculationException
