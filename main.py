@@ -115,3 +115,5 @@ class SpecializedConsulting(Service):
 
     def describe(self):
         return "Professional consulting service."
+
+from exceptions import ReservationException
