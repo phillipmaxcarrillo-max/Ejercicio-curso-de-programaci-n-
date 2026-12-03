@@ -246,3 +246,25 @@ operations.append(
         )
     )
 )
+
+def success_reservation():
+
+    client = Client(
+        "003",
+        "David Brown",
+        "david@email.com"
+    )
+
+    reservation = Reservation(
+        client,
+        RoomReservation(4),
+        4
+    )
+
+    reservation.process()
+
+    print(reservation)
+
+operations.append(
+    success_reservation
+)
