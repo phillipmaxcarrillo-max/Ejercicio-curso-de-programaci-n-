@@ -236,3 +236,13 @@ operations.append(
         )
     )
 )
+
+operations.append(
+    lambda: print(
+        EquipmentRental(
+            10
+        ).calculate_cost(
+            discount=25
+        )
+    )
+)
