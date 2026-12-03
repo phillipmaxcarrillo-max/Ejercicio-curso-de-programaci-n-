@@ -14,3 +14,9 @@ class CostCalculationException(SoftwareFJException):
 import logging
 logging.basicConfig(filename="logs/system.log", level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("SoftwareFJ")
+from abc import ABC
+from exceptions import InvalidClientException
+
+class Entity(ABC):
+    def __init__(self, id_number):
+        self._id_number = id_number
