@@ -298,3 +298,6 @@ operations.append(
         "invalidemail"
     )
 )
+
+for operation in operations:
+    execute_operation(operation)
