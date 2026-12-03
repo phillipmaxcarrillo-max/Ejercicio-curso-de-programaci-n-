@@ -201,3 +201,6 @@ operations = []
 perations.append(
     lambda: print(
         Client("001", "John Smith", "john@email.com")))
+
+operations.append(
+    lambda: Client("002", "Jo", "incorrect"))
