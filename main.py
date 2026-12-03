@@ -204,3 +204,11 @@ perations.append(
 
 operations.append(
     lambda: Client("002", "Jo", "incorrect"))
+
+operations.append(
+    lambda: print(
+        RoomReservation(
+            5
+        ).calculate_cost()
+    )
+)
