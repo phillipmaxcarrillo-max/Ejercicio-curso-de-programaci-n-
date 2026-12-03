@@ -268,3 +268,24 @@ def success_reservation():
 operations.append(
     success_reservation
 )
+
+
+def fail_reservation():
+
+    client = Client(
+        "004",
+        "Emma White",
+        "emma@email.com"
+    )
+
+    reservation = Reservation(
+        client,
+        RoomReservation(2),
+        -5
+    )
+
+    reservation.process()
+
+operations.append(
+    fail_reservation
+)
