@@ -219,3 +219,10 @@ operations.append(
         ).calculate_cost()
     )
 )
+operations.append(
+    lambda: print(
+        SpecializedConsulting(
+            2
+        ).calculate_cost()
+    )
+)
