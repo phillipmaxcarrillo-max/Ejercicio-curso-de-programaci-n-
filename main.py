@@ -94,3 +94,24 @@ class EquipmentRental(Service):
 
     def describe(self):
         return "Equipment rental service."
+
+class SpecializedConsulting(Service):
+
+    def __init__(self, hours):
+
+        super().__init__("Specialized Consulting")
+
+        self.hours = hours
+
+    def calculate_cost(
+        self,
+        tax=0,
+        discount=0
+    ):
+
+        base = self.hours * 100
+
+        return base + (base * tax) - discount
+
+    def describe(self):
+        return "Professional consulting service."
