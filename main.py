@@ -226,3 +226,13 @@ operations.append(
         ).calculate_cost()
     )
 )
+
+operations.append(
+    lambda: print(
+        RoomReservation(
+            5
+        ).calculate_cost(
+            tax=0.19
+        )
+    )
+)
