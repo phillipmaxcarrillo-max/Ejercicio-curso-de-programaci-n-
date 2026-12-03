@@ -212,3 +212,10 @@ operations.append(
         ).calculate_cost()
     )
 )
+operations.append(
+    lambda: print(
+        EquipmentRental(
+            3
+        ).calculate_cost()
+    )
+)
