@@ -20,3 +20,30 @@ from exceptions import InvalidClientException
 class Entity(ABC):
     def __init__(self, id_number):
         self._id_number = id_number
+class Client(Entity):
+    def __init__(self, id_number, name, email):
+        super().__init__(id_number)
+        self.name = name
+        self.email = email
+    @property
+    def name(self):
+        return self._name
+    @name.setter
+    def name(self, value):
+        if len(value) < 3:
+            raise InvalidClientException("Client name too short.")
+        self._name = value
+    @property
+    def email(self):
+        return self._email
+
+    @email.setter
+    def email(self, value):
+
+        if "@" not in value:
+            raise InvalidClientException("Invalid email.")
+
+        self._email = value
+
+    def __str__(self):
+        return f"{self.name} ({self.email})"
