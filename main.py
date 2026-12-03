@@ -169,3 +169,32 @@ from services import *
 from reservations import Reservation
 from exceptions import *
 from logger_manager import logger
+
+def execute_operation(operation):
+
+    try:
+
+        operation()
+
+    except Exception as error:
+
+        logger.error(error)
+
+        print(
+            "Controlled Error:",
+            error
+        )
+
+    else:
+
+        logger.info(
+            "Operation executed successfully."
+        )
+
+    finally:
+
+        print(
+            "System remains operational.\n"
+        )
+
+operations = []
