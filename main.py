@@ -289,3 +289,12 @@ def fail_reservation():
 operations.append(
     fail_reservation
 )
+
+
+operations.append(
+    lambda: Client(
+        "005",
+        "Michael Green",
+        "invalidemail"
+    )
+)
