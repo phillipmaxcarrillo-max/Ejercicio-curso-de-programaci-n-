@@ -198,3 +198,6 @@ def execute_operation(operation):
         )
 
 operations = []
+perations.append(
+    lambda: print(
+        Client("001", "John Smith", "john@email.com")))
