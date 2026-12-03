@@ -60,3 +60,16 @@ class Service(ABC):
     @abstractmethod
     def describe(self):
         pass
+
+class RoomReservation(Service):
+    def __init__(self, hours):
+        super().__init__("Room Reservation")
+
+        self.hours = hours
+
+    def calculate_cost(self, tax=0, discount=0): base = self.hours * 50
+
+        return base + (base * tax) - discount
+
+    def describe(self):
+        return "Meeting room reservation service."
